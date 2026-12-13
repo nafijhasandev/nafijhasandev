@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Space Run — fly, fire, repeat</title>
+  <desc id="desc">A UFO flies left to right through space, blasts three glowing barriers, then starts again in an endless loop.</desc>
+  <defs>
+    <linearGradient id="space" x2="0" y2="1">
+      <stop stop-color="#090d23"/>
+      <stop offset="1" stop-color="#171c44"/>
+    </linearGradient>
+    <radialGradient id="nebula">
+      <stop stop-color="#7047d9" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#7047d9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ship" x2="0" y2="1">
+      <stop stop-color="#e8ffff"/>
+      <stop offset=".5" stop-color="#68e4ef"/>
+      <stop offset="1" stop-color="#4990d5"/>
+    </linearGradient>
+    <linearGradient id="shield" x2="0" y2="1">
+      <stop stop-color="#ffb57a"/>
+      <stop offset=".45" stop-color="#ff557d"/>
+      <stop offset="1" stop-color="#ab2f81"/>
+    </linearGradient>
+    <filter id="soft-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="small-glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <g id="barrier-art">
+      <path d="M0-53 24-34 24 34 0 53-24 34-24-34Z" fill="#ff4f82" opacity=".5" filter="url(#soft-glow)"/>
+      <path d="M0-52 23-34 23 34 0 52-23 34-23-34Z" fill="url(#shield)" stroke="#ffd1d9" stroke-width="2"/>
+      <path d="M0-37 11-26 11 26 0 37-11 26-11-26Z" fill="#4a1c56" stroke="#ffb2ba" stroke-width="2"/>
+      <path d="M-15-29 15 29M-15 29 15-29" stroke="#ffcf8b" stroke-width="3" opacity=".85"/>
+      <circle r="5" fill="#ffe2ae"/>
+    </g>
+    <g id="impact-art" fill="none" stroke="#ffe6a7" stroke-width="3" stroke-linecap="round">
+      <circle r="17" stroke="#75fcf5" stroke-width="4"/>
+      <path d="M0-30V-41M0 30V41M-30 0H-41M30 0H41M-21-21l-8-8M21-21l8-8M-21 21l-8 8M21 21l8 8"/>
+    </g>
+  </defs>
+
+  <rect width="960" height="420" rx="24" fill="url(#space)"/>
+  <ellipse cx="610" cy="130" rx="340" ry="230" fill="url(#nebula)"/>
+  <ellipse cx="214" cy="315" rx="280" ry="175" fill="url(#nebula)" opacity=".45"/>
+  <rect x="10" y="10" width="940" height="400" rx="18" fill="none" stroke="#6476b9" stroke-opacity=".48" stroke-width="2"/>
+
+  <g fill="#d4edff">
+    <circle cx="52" cy="93" r="2"/><circle cx="104" cy="153" r="1.5"/><circle cx="151" cy="63" r="2"/>
+    <circle cx="219" cy="121" r="1.5"/><circle cx="294" cy="75" r="2"/><circle cx="328" cy="166" r="1"/>
+    <circle cx="401" cy="91" r="2"/><circle cx="464" cy="149" r="1.5"/><circle cx="531" cy="68" r="2"/>
+    <circle cx="581" cy="157" r="1"/><circle cx="681" cy="84" r="2"/><circle cx="739" cy="178" r="1.5"/>
+    <circle cx="865" cy="75" r="2"/><circle cx="914" cy="152" r="1.5"/><circle cx="88" cy="343" r="1.5"/>
+    <circle cx="191" cy="374" r="2"/><circle cx="443" cy="351" r="1.5"/><circle cx="713" cy="370" r="2"/>
+    <circle cx="903" cy="337" r="1.5"/>
+  </g>
+  <g fill="#9bf8f4">
+    <circle cx="309" cy="114" r="3"><animate attributeName="opacity" values=".2;1;.2" dur="2.1s" repeatCount="indefinite"/></circle>
+    <circle cx="896" cy="215" r="3"><animate attributeName="opacity" values="1;.2;1" dur="2.8s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <g opacity=".7">
+    <circle cx="783" cy="121" r="55" fill="#354681"/>
+    <circle cx="768" cy="106" r="46" fill="#5967a0"/>
+    <ellipse cx="783" cy="121" rx="78" ry="18" transform="rotate(-19 783 121)" fill="none" stroke="#8b9deb" stroke-width="8" opacity=".65"/>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#dceaff">
+    <text x="42" y="48" font-size="17" letter-spacing="3">SPACE RUN <tspan fill="#7af7ee">∞</tspan></text>
+    <text x="916" y="48" font-size="14" letter-spacing="2" text-anchor="end" fill="#a9baf0">SHOOT · CLEAR · GO</text>
+  </g>
+  <g stroke="#56cfe2" fill="none" opacity=".32">
+    <path d="M44 255H918" stroke-width="2" stroke-dasharray="7 17">
+      <animate attributeName="stroke-dashoffset" from="0" to="-24" dur=".8s" repeatCount="indefinite"/>
+    </path>
+    <path d="M44 323H918" stroke-width="1" stroke-dasharray="2 18"/>
+  </g>
+
+  <g transform="translate(360 255)">
+    <use href="#barrier-art"/>
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.25;.251;1" dur="9s" repeatCount="indefinite"/>
+  </g>
+  <g transform="translate(610 255)">
+    <use href="#barrier-art"/>
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.561;.562;1" dur="9s" repeatCount="indefinite"/>
+  </g>
+  <g transform="translate(820 255)">
+    <use href="#barrier-art"/>
+    <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.828;.829;1" dur="9s" repeatCount="indefinite"/>
+  </g>
+
+  <g transform="translate(360 255)">
+    <use href="#impact-art"/>
+    <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.249;.252;.34;1" dur="9s" repeatCount="indefinite"/>
+  </g>
+  <g transform="translate(610 255)">
+    <use href="#impact-art"/>
+    <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.56;.563;.65;1" dur="9s" repeatCount="indefinite"/>
+  </g>
+  <g transform="translate(820 255)">
+    <use href="#impact-art"/>
+    <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.827;.83;.91;1" dur="9s" repeatCount="indefinite"/>
+  </g>
+
+  <g fill="#a6fff7" stroke="#e8ffff" stroke-width="1">
+    <g>
+      <rect x="270" y="251" width="24" height="8" rx="4"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;70 0;70 0" keyTimes="0;.178;.25;1" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.177;.178;.25;.251;1" dur="9s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <rect x="520" y="251" width="24" height="8" rx="4"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;70 0;70 0" keyTimes="0;.489;.56;1" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.488;.489;.56;.561;1" dur="9s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <rect x="730" y="251" width="24" height="8" rx="4"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 0;70 0;70 0" keyTimes="0;.756;.828;1" dur="9s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.755;.756;.828;.829;1" dur="9s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <g>
+    <g>
+      <ellipse cx="-28" cy="5" rx="34" ry="13" fill="#5cf9ed" opacity=".42" filter="url(#small-glow)"/>
+      <path d="M-44-2Q-64-13-69 0Q-64 13-44 7Z" fill="#63f9ee" opacity=".8">
+        <animate attributeName="opacity" values=".45;.9;.45" dur=".25s" repeatCount="indefinite"/>
+      </path>
+      <ellipse cy="-7" rx="23" ry="24" fill="#acb8ff" opacity=".55" stroke="#d5e5ff" stroke-width="2"/>
+      <ellipse cy="3" rx="47" ry="16" fill="url(#ship)" stroke="#f3ffff" stroke-width="3"/>
+      <path d="M-40 5Q0 25 40 5" fill="none" stroke="#244e93" stroke-width="4"/>
+      <circle cx="-25" cy="12" r="4" fill="#aafff7"/>
+      <circle cx="0" cy="17" r="4" fill="#aafff7"/>
+      <circle cx="25" cy="12" r="4" fill="#aafff7"/>
+      <ellipse cx="0" cy="-16" rx="12" ry="9" fill="#2a467d"/>
+      <circle cx="-4" cy="-17" r="2" fill="#c9fff8"/>
+      <circle cx="4" cy="-17" r="2" fill="#c9fff8"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur=".7s" repeatCount="indefinite"/>
+    </g>
+    <animateTransform attributeName="transform" type="translate" from="80 255" to="880 255" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.035;.95;1" dur="9s" repeatCount="indefinite"/>
+  </g>
+
+  <text x="480" y="388" fill="#b4c5f2" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" letter-spacing="4" text-anchor="middle">FLY  ·  FIRE  ·  REPEAT</text>
+</svg>

@@ -2,6 +2,12 @@
 
 Welcome to my GitHub profile. I use this space to build projects, explore ideas, and share what I learn along the way.
 
+## Space Run ∞
+
+![An endless space game scene: a UFO flies from left to right and shoots barriers out of its path](assets/space-run.svg)
+
+*Fly. Fire. Clear the way. Repeat.*
+
 ## Explore my work
 
 - [Browse my repositories](https://github.com/nafijhasandev?tab=repositories)
