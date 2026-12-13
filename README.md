@@ -4,9 +4,9 @@ Welcome to my GitHub profile. I use this space to build projects, explore ideas,
 
 ## Space Run ∞
 
-![An endless space game scene: a UFO flies from left to right and shoots barriers out of its path](assets/space-run.svg)
+![An endless space scene: a UFO flies up and down to avoid stone asteroids](assets/space-run.svg)
 
-*Fly. Fire. Clear the way. Repeat.*
+*Fly. Dodge the asteroids. Repeat.*
 
 ## Explore my work
 
