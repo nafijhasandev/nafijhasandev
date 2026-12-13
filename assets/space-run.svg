@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
   <title id="title">Space Run — dodge the asteroids</title>
-  <desc id="desc">A UFO stays near the left while stars and stone asteroids scroll right to left. It climbs and dives to dodge them in an endless loop.</desc>
+  <desc id="desc">A UFO stays near the left and dodges asteroids scrolling right to left beside a shaded ringed planet and a small rocky moon.</desc>
   <defs>
     <linearGradient id="space" x2="0" y2="1">
       <stop stop-color="#090d23"/>
@@ -9,6 +9,24 @@
     <radialGradient id="nebula">
       <stop stop-color="#7047d9" stop-opacity=".35"/>
       <stop offset="1" stop-color="#7047d9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gas-giant" cx=".27" cy=".19" r=".9">
+      <stop stop-color="#ffe6b9"/>
+      <stop offset=".3" stop-color="#d19a7e"/>
+      <stop offset=".58" stop-color="#9a6c83"/>
+      <stop offset=".82" stop-color="#5b5879"/>
+      <stop offset="1" stop-color="#263451"/>
+    </radialGradient>
+    <radialGradient id="planet-shadow" cx=".27" cy=".2" r=".9">
+      <stop stop-color="#ffffff" stop-opacity=".15"/>
+      <stop offset=".5" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0d1435" stop-opacity=".72"/>
+    </radialGradient>
+    <radialGradient id="rocky-world" cx=".28" cy=".22" r=".9">
+      <stop stop-color="#d9c9b3"/>
+      <stop offset=".48" stop-color="#958e9b"/>
+      <stop offset=".78" stop-color="#666d83"/>
+      <stop offset="1" stop-color="#29364f"/>
     </radialGradient>
     <linearGradient id="hull" x2="0" y2="1">
       <stop stop-color="#f5ffff"/>
@@ -79,10 +97,33 @@
 
   <g>
   <g id="planet-tile">
-  <g opacity=".7">
-    <circle cx="783" cy="121" r="55" fill="#354681"/>
-    <circle cx="768" cy="106" r="46" fill="#5967a0"/>
-    <ellipse cx="783" cy="121" rx="78" ry="18" transform="rotate(-19 783 121)" fill="none" stroke="#8b9deb" stroke-width="8" opacity=".65"/>
+  <g transform="translate(783 121)">
+    <ellipse rx="84" ry="22" transform="rotate(-18)" fill="none" stroke="#8c7c91" stroke-width="16" opacity=".38"/>
+    <ellipse rx="84" ry="22" transform="rotate(-18)" fill="none" stroke="#d4bba8" stroke-width="9" opacity=".82"/>
+    <ellipse rx="84" ry="22" transform="rotate(-18)" fill="none" stroke="#fff0d1" stroke-width="2" opacity=".55"/>
+    <circle r="65" fill="#b89dc3" opacity=".25" filter="url(#small-glow)"/>
+    <circle r="59" fill="url(#gas-giant)"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M-43-36C-16-43 15-39 40-29" stroke="#f6c9a1" stroke-width="5" opacity=".42"/>
+      <path d="M-51-23C-23-31 20-27 50-17" stroke="#704e69" stroke-width="7" opacity=".35"/>
+      <path d="M-57-8C-20-17 23-14 57-3" stroke="#ffe0ae" stroke-width="8" opacity=".31"/>
+      <path d="M-57 7C-18-1 22 2 56 14" stroke="#5e5470" stroke-width="8" opacity=".36"/>
+      <path d="M-50 23C-19 17 17 21 49 31" stroke="#f4c69b" stroke-width="7" opacity=".3"/>
+      <path d="M-37 40C-12 35 13 39 34 45" stroke="#6e5973" stroke-width="6" opacity=".34"/>
+    </g>
+    <circle r="59" fill="url(#planet-shadow)"/>
+    <circle r="59" fill="none" stroke="#fbe1c6" stroke-width="1.5" opacity=".34"/>
+    <path d="M-84 4C-62 25-27 29 8 22C42 16 72 9 84-2" transform="rotate(-18)" fill="none" stroke="#725d70" stroke-width="13" opacity=".8"/>
+    <path d="M-84 4C-62 25-27 29 8 22C42 16 72 9 84-2" transform="rotate(-18)" fill="none" stroke="#e9ceac" stroke-width="6" opacity=".9"/>
+    <path d="M-84 4C-62 25-27 29 8 22C42 16 72 9 84-2" transform="rotate(-18)" fill="none" stroke="#fff2d7" stroke-width="1.5" opacity=".7"/>
+  </g>
+  <g transform="translate(628 205)">
+    <circle r="23" fill="url(#rocky-world)"/>
+    <ellipse cx="-7" cy="-7" rx="5" ry="3" fill="#696c7d" opacity=".55" transform="rotate(-18 -7 -7)"/>
+    <ellipse cx="8" cy="5" rx="4" ry="6" fill="#555d73" opacity=".5" transform="rotate(24 8 5)"/>
+    <circle cx="-11" cy="9" r="2.5" fill="#595f74" opacity=".55"/>
+    <circle r="23" fill="url(#planet-shadow)"/>
+    <circle r="23" fill="none" stroke="#c9ced7" stroke-width="1" opacity=".45"/>
   </g>
   </g>
   <use href="#planet-tile" x="1200"/>

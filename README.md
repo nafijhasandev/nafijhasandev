@@ -4,7 +4,7 @@ Welcome to my GitHub profile. I use this space to build projects, explore ideas,
 
 ## Space Run ∞
 
-![An endless space scene: stars and stone asteroids scroll right to left while a UFO climbs and dives to avoid them](assets/space-run.svg)
+![A UFO dodges asteroids moving right to left beside a shaded ringed planet and a small rocky moon](assets/space-run.svg)
 
 *Fly. Dodge the asteroids. Repeat.*
 
