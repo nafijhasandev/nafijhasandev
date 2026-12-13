@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
   <title id="title">Space Run — dodge the asteroids</title>
-  <desc id="desc">A UFO flies across space, rising and falling to avoid three stone asteroids, then repeats.</desc>
+  <desc id="desc">A UFO stays near the left while stars and stone asteroids scroll right to left. It climbs and dives to dodge them in an endless loop.</desc>
   <defs>
     <linearGradient id="space" x2="0" y2="1">
       <stop stop-color="#090d23"/>
@@ -38,6 +38,8 @@
   <ellipse cx="214" cy="315" rx="280" ry="175" fill="url(#nebula)" opacity=".45"/>
   <rect x="10" y="10" width="940" height="400" rx="18" fill="none" stroke="#6476b9" stroke-opacity=".48" stroke-width="2"/>
 
+  <g>
+  <g id="star-tile">
   <g fill="#d4edff">
     <circle cx="52" cy="93" r="2"/><circle cx="104" cy="153" r="1.5"/><circle cx="151" cy="63" r="2"/>
     <circle cx="219" cy="121" r="1.5"/><circle cx="294" cy="75" r="2"/><circle cx="328" cy="166" r="1"/>
@@ -51,20 +53,36 @@
     <circle cx="309" cy="114" r="3"><animate attributeName="opacity" values=".2;1;.2" dur="2.1s" repeatCount="indefinite"/></circle>
     <circle cx="896" cy="215" r="3"><animate attributeName="opacity" values="1;.2;1" dur="2.8s" repeatCount="indefinite"/></circle>
   </g>
+  </g>
+  <use href="#star-tile" x="960"/>
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="-960 0" dur="18s" repeatCount="indefinite"/>
+  </g>
 
+  <g>
+  <g id="planet-tile">
   <g opacity=".7">
     <circle cx="783" cy="121" r="55" fill="#354681"/>
     <circle cx="768" cy="106" r="46" fill="#5967a0"/>
     <ellipse cx="783" cy="121" rx="78" ry="18" transform="rotate(-19 783 121)" fill="none" stroke="#8b9deb" stroke-width="8" opacity=".65"/>
+  </g>
+  </g>
+  <use href="#planet-tile" x="1200"/>
+  <animateTransform attributeName="transform" type="translate" from="0 0" to="-1200 0" dur="24s" repeatCount="indefinite"/>
   </g>
 
   <g font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#dceaff">
     <text x="42" y="48" font-size="17" letter-spacing="3">SPACE RUN <tspan fill="#7af7ee">∞</tspan></text>
     <text x="916" y="48" font-size="14" letter-spacing="2" text-anchor="end" fill="#a9baf0">DODGE · SURVIVE · GO</text>
   </g>
-  <use href="#asteroid" transform="translate(300 240) rotate(-18)"/>
-  <use href="#asteroid" transform="translate(530 145) rotate(24) scale(.9)"/>
-  <use href="#asteroid" transform="translate(760 275) rotate(-28) scale(1.08)"/>
+  <g>
+    <g id="asteroid-cycle">
+      <use href="#asteroid" transform="translate(870 250) rotate(-18)"/>
+      <use href="#asteroid" transform="translate(1230 145) rotate(24) scale(.9)"/>
+      <use href="#asteroid" transform="translate(1590 270) rotate(-28) scale(1.08)"/>
+    </g>
+    <use href="#asteroid-cycle" x="1800"/>
+    <animateTransform attributeName="transform" type="translate" from="0 0" to="-1800 0" dur="12s" repeatCount="indefinite"/>
+  </g>
 
   <g>
     <g>
@@ -81,10 +99,9 @@
       <ellipse cx="0" cy="-16" rx="12" ry="9" fill="#2a467d"/>
       <circle cx="-4" cy="-17" r="2" fill="#c9fff8"/>
       <circle cx="4" cy="-17" r="2" fill="#c9fff8"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur=".7s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;6 -4;0 0" dur="1.2s" repeatCount="indefinite"/>
     </g>
-    <animateMotion dur="10s" repeatCount="indefinite" path="M80 255 C150 255 175 105 300 105 C390 105 435 300 530 300 C610 300 630 105 760 105 C815 105 840 220 880 220"/>
-    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.035;.95;1" dur="10s" repeatCount="indefinite"/>
+    <animateTransform attributeName="transform" type="translate" values="230 255;230 255;230 120;230 305;230 120;230 255;230 255" keyTimes="0;.15;.356;.556;.756;.95;1" dur="12s" repeatCount="indefinite"/>
   </g>
 
   <text x="480" y="388" fill="#b4c5f2" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" letter-spacing="4" text-anchor="middle">FLY  ·  DODGE  ·  REPEAT</text>
