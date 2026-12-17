@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b19">
+  <title>Dotstorm — Space Defender</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #070b19; color: #eef3ff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 0%, #17254b 0, #0b1023 43%, #070b19 78%); }
+    main { width: min(100%, 920px); }
+    .top { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 0 2px 14px; }
+    h1 { margin: 0; font-size: clamp(1.35rem, 4vw, 2rem); letter-spacing: .08em; }
+    h1 span { color: #70f2ed; }
+    .tagline { margin: 5px 0 0; color: #98a8cb; font-size: .9rem; }
+    .hud { display: flex; gap: 20px; color: #aebce0; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
+    .hud strong { display: block; color: #fff; font-size: 1.2rem; letter-spacing: .04em; text-align: right; }
+    .frame { position: relative; overflow: hidden; border: 1px solid #29385e; border-radius: 14px; background: #080d20; box-shadow: 0 24px 80px #0008, 0 0 40px #39d9d11a; }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; touch-action: none; }
+    .overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; background: #060a17b8; text-align: center; backdrop-filter: blur(4px); }
+    .overlay[hidden] { display: none; }
+    .card { max-width: 420px; }
+    .card h2 { margin: 0 0 9px; font-size: clamp(1.5rem, 5vw, 2.3rem); }
+    .card p { margin: 0 0 20px; color: #b0bddb; line-height: 1.6; }
+    button { border: 0; border-radius: 9px; padding: 11px 20px; color: #06101b; background: #70f2ed; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 0 22px #70f2ed45; }
+    button:hover { background: #a2fff9; transform: translateY(-1px); }
+    .instructions { display: flex; justify-content: space-between; gap: 12px; margin: 12px 2px 0; color: #8999bd; font-size: .8rem; }
+    kbd { color: #dce6ff; border: 1px solid #354466; border-radius: 4px; padding: 2px 5px; font: inherit; }
+    @media (max-width: 560px) { body { padding: 14px; } .top { align-items: start; flex-direction: column; } .hud { width: 100%; justify-content: space-between; } .hud strong { text-align: left; } .instructions { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div><h1>DOT<span>STORM</span></h1><p class="tagline">An endless little space defense game</p></div>
+      <div class="hud" aria-live="polite"><div>Score<strong id="score">0000</strong></div><div>Best<strong id="best">0000</strong></div><div>Lives<strong id="lives">♥ ♥ ♥</strong></div></div>
+    </header>
+    <section class="frame" aria-label="Space shooter game">
+      <canvas id="game" width="960" height="600" aria-label="Move your fighter and shoot the falling dots"></canvas>
+      <div class="overlay" id="overlay">
+        <div class="card"><h2 id="title">Ready, pilot?</h2><p id="message">Fly your little fighter, blast every dot, and see how long you can survive. The dotstorm never ends.</p><button id="start">Start game</button></div>
+      </div>
+    </section>
+    <div class="instructions"><span>Move: <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Hold <kbd>Space</kbd> to fire · Keep the dots away!</span></div>
+  </main>
+  <script>
+    const canvas = document.querySelector('#game');
+    const ctx = canvas.getContext('2d');
+    const scoreLabel = document.querySelector('#score');
+    const bestLabel = document.querySelector('#best');
+    const livesLabel = document.querySelector('#lives');
+    const overlay = document.querySelector('#overlay');
+    const title = document.querySelector('#title');
+    const message = document.querySelector('#message');
+    const startButton = document.querySelector('#start');
+    const width = canvas.width;
+    const height = canvas.height;
+    const keys = new Set();
+    const stars = Array.from({ length: 105 }, () => ({ x: Math.random() * width, y: Math.random() * height, size: Math.random() * 1.8 + .3, speed: Math.random() * 26 + 12 }));
+    let player, bullets, dots, particles, score, lives, spawnClock, fireClock, lastTime, playing = false, best = Number(localStorage.getItem('dotstorm-best') || 0);
+    bestLabel.textContent = String(best).padStart(4, '0');
+
+    function reset() {
+      player = { x: width / 2, y: height - 66, speed: 330, radius: 16, invulnerable: 0 };
+      bullets = []; dots = []; particles = []; score = 0; lives = 3; spawnClock = .2; fireClock = 0; lastTime = performance.now();
+      scoreLabel.textContent = '0000'; livesLabel.textContent = '♥ ♥ ♥'; overlay.hidden = true; playing = true;
+      requestAnimationFrame(loop);
+    }
+
+    function endGame() {
+      playing = false;
+      title.textContent = 'Ship destroyed';
+      message.textContent = `You cleared ${score} dot${score === 1 ? '' : 's'}. The storm keeps growing—try another run!`;
+      startButton.textContent = 'Play again'; overlay.hidden = false;
+    }
+
+    function burst(x, y, color) {
+      for (let i = 0; i < 9; i++) particles.push({ x, y, vx: (Math.random() - .5) * 190, vy: (Math.random() - .5) * 190, life: .45, color });
+    }
+
+    function spawnDot() {
+      const elapsed = score / 8;
+      const radius = 7 + Math.random() * 9;
+      dots.push({ x: radius + Math.random() * (width - radius * 2), y: -radius, radius, speed: 65 + Math.random() * 55 + elapsed * 2.2, drift: (Math.random() - .5) * (24 + elapsed) });
+    }
+
+    function update(dt) {
+      for (const star of stars) { star.y += star.speed * dt; if (star.y > height) { star.y = 0; star.x = Math.random() * width; } }
+      const dx = Number(keys.has('ArrowRight') || keys.has('d')) - Number(keys.has('ArrowLeft') || keys.has('a'));
+      const dy = Number(keys.has('ArrowDown') || keys.has('s')) - Number(keys.has('ArrowUp') || keys.has('w'));
+      const length = Math.hypot(dx, dy) || 1;
+      player.x = Math.max(24, Math.min(width - 24, player.x + dx / length * player.speed * dt));
+      player.y = Math.max(height * .48, Math.min(height - 30, player.y + dy / length * player.speed * dt));
+      player.invulnerable = Math.max(0, player.invulnerable - dt);
+
+      fireClock -= dt;
+      if ((keys.has(' ') || keys.has('Space')) && fireClock <= 0) { bullets.push({ x: player.x, y: player.y - 22, speed: 570 }); fireClock = .16; }
+      spawnClock -= dt;
+      const interval = Math.max(.24, .92 - score * .006);
+      if (spawnClock <= 0) { spawnDot(); spawnClock = interval * (.65 + Math.random() * .6); }
+
+      for (const bullet of bullets) bullet.y -= bullet.speed * dt;
+      bullets = bullets.filter(bullet => bullet.y > -12);
+      for (const dot of dots) { dot.y += dot.speed * dt; dot.x += dot.drift * dt; if (dot.x < dot.radius || dot.x > width - dot.radius) dot.drift *= -1; }
+      for (const dot of dots) {
+        const index = bullets.findIndex(bullet => Math.hypot(dot.x - bullet.x, dot.y - bullet.y) < dot.radius + 5);
+        if (index !== -1) { bullets.splice(index, 1); dot.dead = true; score++; burst(dot.x, dot.y, '#ff72b6'); scoreLabel.textContent = String(score).padStart(4, '0'); }
+        else if (dot.y > height + dot.radius) dot.dead = true;
+        else if (player.invulnerable <= 0 && Math.hypot(dot.x - player.x, dot.y - player.y) < dot.radius + player.radius) {
+          dot.dead = true; lives--; player.invulnerable = 1.1; burst(dot.x, dot.y, '#ffb45c');
+          livesLabel.textContent = lives > 0 ? '♥ '.repeat(lives).trim() : '—';
+          if (!lives) { if (score > best) { best = score; localStorage.setItem('dotstorm-best', best); bestLabel.textContent = String(best).padStart(4, '0'); } endGame(); }
+        }
+      }
+      dots = dots.filter(dot => !dot.dead);
+      for (const particle of particles) { particle.x += particle.vx * dt; particle.y += particle.vy * dt; particle.life -= dt; }
+      particles = particles.filter(particle => particle.life > 0);
+    }
+
+    function draw() {
+      ctx.fillStyle = '#080d20'; ctx.fillRect(0, 0, width, height);
+      for (const star of stars) { ctx.globalAlpha = .35 + star.size * .25; ctx.fillStyle = '#b7d6ff'; ctx.fillRect(star.x, star.y, star.size, star.size); }
+      ctx.globalAlpha = 1;
+      for (const bullet of bullets) { ctx.shadowBlur = 14; ctx.shadowColor = '#70f2ed'; ctx.fillStyle = '#bdfffb'; ctx.fillRect(bullet.x - 2, bullet.y - 10, 4, 14); }
+      ctx.shadowBlur = 0;
+      for (const dot of dots) { ctx.shadowBlur = 17; ctx.shadowColor = '#ff62b4'; ctx.fillStyle = '#ff83c4'; ctx.beginPath(); ctx.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#ffe0f1'; ctx.beginPath(); ctx.arc(dot.x - dot.radius * .3, dot.y - dot.radius * .3, dot.radius * .23, 0, Math.PI * 2); ctx.fill(); }
+      ctx.shadowBlur = 0;
+      for (const particle of particles) { ctx.globalAlpha = Math.max(0, particle.life * 2); ctx.fillStyle = particle.color; ctx.fillRect(particle.x, particle.y, 3, 3); }
+      ctx.globalAlpha = 1;
+      if (player && playing && (player.invulnerable <= 0 || Math.floor(performance.now() / 90) % 2 === 0)) {
+        ctx.save(); ctx.translate(player.x, player.y); ctx.shadowBlur = 24; ctx.shadowColor = '#70f2ed';
+        ctx.fillStyle = '#70f2ed'; ctx.beginPath(); ctx.moveTo(0, -24); ctx.lineTo(17, 17); ctx.lineTo(0, 10); ctx.lineTo(-17, 17); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#f2ffff'; ctx.beginPath(); ctx.moveTo(0, -13); ctx.lineTo(5, 5); ctx.lineTo(-5, 5); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#ffb45c'; ctx.beginPath(); ctx.moveTo(-5, 16); ctx.lineTo(0, 26 + Math.random() * 6); ctx.lineTo(5, 16); ctx.fill(); ctx.restore();
+      }
+    }
+
+    function loop(now) { if (!playing) return; const dt = Math.min((now - lastTime) / 1000, .04); lastTime = now; update(dt); draw(); if (playing) requestAnimationFrame(loop); }
+    startButton.addEventListener('click', reset);
+    addEventListener('keydown', event => { const key = event.key.length === 1 ? event.key.toLowerCase() : event.key; if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(key)) event.preventDefault(); keys.add(key); if (key === ' ' && !playing && overlay.hidden) reset(); });
+    addEventListener('keyup', event => { const key = event.key.length === 1 ? event.key.toLowerCase() : event.key; keys.delete(key); });
+    addEventListener('blur', () => keys.clear());
+    canvas.addEventListener('pointermove', event => { if (!playing || event.pointerType === 'mouse' && event.buttons === 0) return; const rect = canvas.getBoundingClientRect(); player.x = Math.max(24, Math.min(width - 24, (event.clientX - rect.left) / rect.width * width)); player.y = Math.max(height * .48, Math.min(height - 30, (event.clientY - rect.top) / rect.height * height)); });
+    canvas.addEventListener('pointerdown', event => { canvas.setPointerCapture(event.pointerId); if (!playing) return; keys.add(' '); });
+    canvas.addEventListener('pointerup', () => keys.delete(' '));
+    draw();
+  </script>
+</body>
+</html>

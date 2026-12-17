@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
+  <title id="title">Dotstorm: Space Defender</title>
+  <desc id="desc">A glowing teal fighter jet fires laser shots at pink dots in a starry space arena.</desc>
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#090d23"/><stop offset="1" stop-color="#171c44"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#7047d9" stop-opacity=".4"/><stop offset="1" stop-color="#7047d9" stop-opacity="0"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="8"/></filter>
+    <linearGradient id="ship" x2="0" y2="1"><stop stop-color="#eaffff"/><stop offset=".45" stop-color="#70f2ed"/><stop offset="1" stop-color="#3385a4"/></linearGradient>
+  </defs>
+  <rect width="960" height="420" rx="24" fill="url(#bg)"/>
+  <ellipse cx="510" cy="215" rx="440" ry="280" fill="url(#glow)"/>
+  <rect x="10" y="10" width="940" height="400" rx="18" fill="none" stroke="#6476b9" stroke-opacity=".5" stroke-width="2"/>
+  <g fill="#d4edff">
+    <circle cx="64" cy="94" r="2"/><circle cx="130" cy="176" r="1.5"/><circle cx="177" cy="70" r="2"/><circle cx="241" cy="133" r="1.5"/>
+    <circle cx="319" cy="82" r="2"/><circle cx="386" cy="160" r="1"/><circle cx="461" cy="93" r="2"/><circle cx="528" cy="150" r="1.5"/>
+    <circle cx="594" cy="77" r="2"/><circle cx="654" cy="190" r="1"/><circle cx="720" cy="103" r="2"/><circle cx="828" cy="79" r="2"/>
+    <circle cx="900" cy="167" r="1.5"/><circle cx="89" cy="342" r="1.5"/><circle cx="250" cy="374" r="2"/><circle cx="740" cy="351" r="2"/><circle cx="903" cy="334" r="1.5"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#dceaff">
+    <text x="42" y="52" font-size="20" letter-spacing="4">DOT<tspan fill="#70f2ed">STORM</tspan></text>
+    <text x="918" y="52" font-size="14" letter-spacing="2" text-anchor="end" fill="#a9baf0">AIM · FIRE · SURVIVE</text>
+    <text x="918" y="92" font-size="13" letter-spacing="2" text-anchor="end" fill="#a9baf0">SCORE  <tspan fill="#ffffff">0024</tspan>　♥ ♥ ♥</text>
+  </g>
+  <g fill="#ff72b6" filter="url(#soft)" opacity=".65"><circle cx="660" cy="166" r="22"/><circle cx="807" cy="230" r="26"/><circle cx="553" cy="277" r="20"/><circle cx="718" cy="333" r="17"/></g>
+  <g fill="#ff83c4" stroke="#ffc2e1" stroke-width="2"><circle cx="660" cy="166" r="13"/><circle cx="807" cy="230" r="16"/><circle cx="553" cy="277" r="11"/><circle cx="718" cy="333" r="9"/></g>
+  <g fill="#d5fffc" filter="url(#soft)" opacity=".9"><rect x="383" y="152" width="8" height="62" rx="4"/><rect x="383" y="233" width="8" height="68" rx="4"/></g>
+  <g fill="#bdfffb"><rect x="385" y="154" width="4" height="58" rx="2"/><rect x="385" y="235" width="4" height="64" rx="2"/></g>
+  <g transform="translate(390 326)" filter="url(#soft)" opacity=".7" fill="#70f2ed"><path d="M0 26-17-16 0-8 17-16Z"/></g>
+  <g transform="translate(390 326)">
+    <path d="M0-28 20 20 0 12-20 20Z" fill="url(#ship)" stroke="#eaffff" stroke-width="2"/>
+    <path d="M0-16 6 7-6 7Z" fill="#f2ffff"/>
+    <path d="M-6 20 0 34 6 20Z" fill="#ffb45c"/>
+  </g>
+  <text x="480" y="386" fill="#b4c5f2" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" letter-spacing="4" text-anchor="middle">ENDLESS DOTS · FIGHTER JET · LASER FIRE</text>
+</svg>

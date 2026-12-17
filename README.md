@@ -2,11 +2,15 @@
 
 Welcome to my GitHub profile. I use this space to build projects, explore ideas, and share what I learn along the way.
 
-## Space Run ∞
+## Dotstorm: Space Defender
 
-![A UFO dodges asteroids moving right to left beside a shaded ringed planet and a small rocky moon](assets/space-run.svg)
+![A fighter jet shoots glowing dots in space](assets/dotstorm.svg)
 
-*Fly. Dodge the asteroids. Repeat.*
+**An endless space shooter.** Fly the fighter jet, blast the incoming dots, and survive as the storm gets faster.
+
+[▶ Play Dotstorm](https://nafijhasandev.github.io/nafijhasandev/)
+
+Move with the arrow keys or `W`, `A`, `S`, `D`; hold `Space` to shoot. The game ends when you lose all three lives.
 
 ## Explore my work
 
