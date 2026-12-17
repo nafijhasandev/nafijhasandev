@@ -3,148 +3,212 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b19">
-  <title>Dotstorm — Space Defender</title>
+  <meta name="theme-color" content="#07101b">
+  <title>Dotstorm — Endless Arcade Shooter</title>
   <style>
     :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #070b19; color: #eef3ff; }
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 0%, #17254b 0, #0b1023 43%, #070b19 78%); }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: radial-gradient(ellipse at 50% 0%, #17254b, #070b19 74%); }
     main { width: min(100%, 920px); }
-    .top { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 0 2px 14px; }
-    h1 { margin: 0; font-size: clamp(1.35rem, 4vw, 2rem); letter-spacing: .08em; }
-    h1 span { color: #70f2ed; }
-    .tagline { margin: 5px 0 0; color: #98a8cb; font-size: .9rem; }
-    .hud { display: flex; gap: 20px; color: #aebce0; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; }
-    .hud strong { display: block; color: #fff; font-size: 1.2rem; letter-spacing: .04em; text-align: right; }
-    .frame { position: relative; overflow: hidden; border: 1px solid #29385e; border-radius: 14px; background: #080d20; box-shadow: 0 24px 80px #0008, 0 0 40px #39d9d11a; }
+    header { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin: 0 2px 13px; }
+    h1 { margin: 0; font-size: clamp(1.35rem, 4vw, 2rem); letter-spacing: .09em; } h1 span { color: #70f2ed; }
+    .tagline { margin: 5px 0 0; color: #98a8cb; font-size: .88rem; }
+    .hud { display: flex; gap: 20px; color: #aebce0; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+    .hud strong { display: block; color: white; font-size: 1.15rem; letter-spacing: .04em; text-align: right; }
+    .frame { position: relative; overflow: hidden; border: 1px solid #29385e; border-radius: 13px; background: #07101b; box-shadow: 0 24px 80px #0009, 0 0 40px #39d9d11a; }
     canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; touch-action: none; }
-    .overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; background: #060a17b8; text-align: center; backdrop-filter: blur(4px); }
+    .overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; background: #060a17c9; text-align: center; backdrop-filter: blur(4px); }
     .overlay[hidden] { display: none; }
-    .card { max-width: 420px; }
-    .card h2 { margin: 0 0 9px; font-size: clamp(1.5rem, 5vw, 2.3rem); }
+    .card { max-width: 420px; } .card h2 { margin: 0 0 9px; font-size: clamp(1.5rem, 5vw, 2.3rem); }
     .card p { margin: 0 0 20px; color: #b0bddb; line-height: 1.6; }
-    button { border: 0; border-radius: 9px; padding: 11px 20px; color: #06101b; background: #70f2ed; font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 0 22px #70f2ed45; }
-    button:hover { background: #a2fff9; transform: translateY(-1px); }
+    button { border: 0; border-radius: 9px; padding: 11px 20px; color: #06101b; background: #70f2ed; font: inherit; font-weight: 800; cursor: pointer; }
     .instructions { display: flex; justify-content: space-between; gap: 12px; margin: 12px 2px 0; color: #8999bd; font-size: .8rem; }
     kbd { color: #dce6ff; border: 1px solid #354466; border-radius: 4px; padding: 2px 5px; font: inherit; }
-    @media (max-width: 560px) { body { padding: 14px; } .top { align-items: start; flex-direction: column; } .hud { width: 100%; justify-content: space-between; } .hud strong { text-align: left; } .instructions { flex-direction: column; } }
+    @media (max-width: 560px) { body { padding: 12px; } header { align-items: start; flex-direction: column; } .hud { width: 100%; justify-content: space-between; } .hud strong { text-align: left; } .instructions { flex-direction: column; } }
   </style>
 </head>
 <body>
   <main>
-    <header class="top">
-      <div><h1>DOT<span>STORM</span></h1><p class="tagline">An endless little space defense game</p></div>
-      <div class="hud" aria-live="polite"><div>Score<strong id="score">0000</strong></div><div>Best<strong id="best">0000</strong></div><div>Lives<strong id="lives">♥ ♥ ♥</strong></div></div>
+    <header>
+      <div><h1>DOT<span>STORM</span></h1><p class="tagline">Endless arcade defense · wave after wave</p></div>
+      <div class="hud" aria-live="polite"><div>Score<strong id="score">0000</strong></div><div>Wave<strong id="wave">01</strong></div><div>Best<strong id="best">0000</strong></div><div>Lives<strong id="lives">♥ ♥ ♥</strong></div></div>
     </header>
-    <section class="frame" aria-label="Space shooter game">
-      <canvas id="game" width="960" height="600" aria-label="Move your fighter and shoot the falling dots"></canvas>
-      <div class="overlay" id="overlay">
-        <div class="card"><h2 id="title">Ready, pilot?</h2><p id="message">Fly your little fighter, blast every dot, and see how long you can survive. The dotstorm never ends.</p><button id="start">Start game</button></div>
-      </div>
+    <section class="frame" aria-label="Endless space shooter">
+      <canvas id="game" width="960" height="600" aria-label="Fight endless alien waves with your fighter jet"></canvas>
+      <div class="overlay" id="overlay" hidden><div class="card"><h2>Ship destroyed</h2><p id="message">The alien fleet got through. Your best score is saved on this device.</p><button id="restart">Play again</button></div></div>
     </section>
-    <div class="instructions"><span>Move: <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Hold <kbd>Space</kbd> to fire · Keep the dots away!</span></div>
+    <div class="instructions"><span>Move: <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Hold <kbd>Space</kbd> to fire · Touch and drag to fly</span></div>
   </main>
   <script>
-    const canvas = document.querySelector('#game');
-    const ctx = canvas.getContext('2d');
-    const scoreLabel = document.querySelector('#score');
-    const bestLabel = document.querySelector('#best');
-    const livesLabel = document.querySelector('#lives');
-    const overlay = document.querySelector('#overlay');
-    const title = document.querySelector('#title');
-    const message = document.querySelector('#message');
-    const startButton = document.querySelector('#start');
-    const width = canvas.width;
-    const height = canvas.height;
-    const keys = new Set();
-    const stars = Array.from({ length: 105 }, () => ({ x: Math.random() * width, y: Math.random() * height, size: Math.random() * 1.8 + .3, speed: Math.random() * 26 + 12 }));
-    let player, bullets, dots, particles, score, lives, spawnClock, fireClock, lastTime, playing = false, best = Number(localStorage.getItem('dotstorm-best') || 0);
-    bestLabel.textContent = String(best).padStart(4, '0');
+    (() => {
+      const canvas = document.querySelector('#game');
+      const ctx = canvas.getContext('2d');
+      const scoreNode = document.querySelector('#score');
+      const waveNode = document.querySelector('#wave');
+      const bestNode = document.querySelector('#best');
+      const livesNode = document.querySelector('#lives');
+      const overlay = document.querySelector('#overlay');
+      const message = document.querySelector('#message');
+      const width = canvas.width;
+      const height = canvas.height;
+      const keys = new Set();
+      const stars = Array.from({ length: 130 }, () => ({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 1.6 + .3, speed: Math.random() * 22 + 9 }));
+      let player, aliens, playerShots, enemyShots, sparks, score = 0, wave = 1, lives = 3, best = Number(localStorage.getItem('dotstorm-best') || 0), playing = true, lastTime = performance.now(), shotClock = 0, enemyClock = 1;
+      bestNode.textContent = String(best).padStart(4, '0');
 
-    function reset() {
-      player = { x: width / 2, y: height - 66, speed: 330, radius: 16, invulnerable: 0 };
-      bullets = []; dots = []; particles = []; score = 0; lives = 3; spawnClock = .2; fireClock = 0; lastTime = performance.now();
-      scoreLabel.textContent = '0000'; livesLabel.textContent = '♥ ♥ ♥'; overlay.hidden = true; playing = true;
-      requestAnimationFrame(loop);
-    }
+      function newWave() {
+        aliens = [];
+        const rows = Math.min(4 + Math.floor((wave - 1) / 3), 6);
+        const columns = Math.min(7 + Math.floor((wave - 1) / 2), 10);
+        const gap = Math.min(83, 680 / Math.max(1, columns - 1));
+        const startX = width / 2 - gap * (columns - 1) / 2;
+        for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
+          aliens.push({ x: startX + column * gap, y: 95 + row * 54, row, column, phase: Math.random() * Math.PI * 2, alive: true });
+        }
+        enemyClock = Math.max(.28, 1.35 - wave * .055);
+        waveNode.textContent = String(wave).padStart(2, '0');
+      }
 
-    function endGame() {
-      playing = false;
-      title.textContent = 'Ship destroyed';
-      message.textContent = `You cleared ${score} dot${score === 1 ? '' : 's'}. The storm keeps growing—try another run!`;
-      startButton.textContent = 'Play again'; overlay.hidden = false;
-    }
+      function reset() {
+        score = 0; wave = 1; lives = 3; playing = true;
+        player = { x: width / 2, y: height - 58, speed: 360, invulnerable: 0 };
+        playerShots = []; enemyShots = []; sparks = []; shotClock = 0;
+        scoreNode.textContent = '0000'; livesNode.textContent = '♥ ♥ ♥'; overlay.hidden = true;
+        newWave();
+      }
 
-    function burst(x, y, color) {
-      for (let i = 0; i < 9; i++) particles.push({ x, y, vx: (Math.random() - .5) * 190, vy: (Math.random() - .5) * 190, life: .45, color });
-    }
+      function explode(x, y, color, amount = 9) {
+        for (let i = 0; i < amount; i++) sparks.push({ x, y, vx: (Math.random() - .5) * 180, vy: (Math.random() - .5) * 180, life: .35 + Math.random() * .3, color });
+      }
 
-    function spawnDot() {
-      const elapsed = score / 8;
-      const radius = 7 + Math.random() * 9;
-      dots.push({ x: radius + Math.random() * (width - radius * 2), y: -radius, radius, speed: 65 + Math.random() * 55 + elapsed * 2.2, drift: (Math.random() - .5) * (24 + elapsed) });
-    }
+      function gameOver() {
+        playing = false;
+        if (score > best) { best = score; localStorage.setItem('dotstorm-best', best); bestNode.textContent = String(best).padStart(4, '0'); }
+        message.textContent = `Score ${score} · Wave ${wave}. The fleet never ends—launch again and beat your best!`;
+        overlay.hidden = false;
+      }
 
-    function update(dt) {
-      for (const star of stars) { star.y += star.speed * dt; if (star.y > height) { star.y = 0; star.x = Math.random() * width; } }
-      const dx = Number(keys.has('ArrowRight') || keys.has('d')) - Number(keys.has('ArrowLeft') || keys.has('a'));
-      const dy = Number(keys.has('ArrowDown') || keys.has('s')) - Number(keys.has('ArrowUp') || keys.has('w'));
-      const length = Math.hypot(dx, dy) || 1;
-      player.x = Math.max(24, Math.min(width - 24, player.x + dx / length * player.speed * dt));
-      player.y = Math.max(height * .48, Math.min(height - 30, player.y + dy / length * player.speed * dt));
-      player.invulnerable = Math.max(0, player.invulnerable - dt);
+      function hitPlayer() {
+        if (player.invulnerable > 0 || !playing) return;
+        lives--; player.invulnerable = 1.2; explode(player.x, player.y, '#ffb45c', 18);
+        livesNode.textContent = lives > 0 ? '♥ '.repeat(lives).trim() : '—';
+        if (lives <= 0) gameOver();
+      }
 
-      fireClock -= dt;
-      if ((keys.has(' ') || keys.has('Space')) && fireClock <= 0) { bullets.push({ x: player.x, y: player.y - 22, speed: 570 }); fireClock = .16; }
-      spawnClock -= dt;
-      const interval = Math.max(.24, .92 - score * .006);
-      if (spawnClock <= 0) { spawnDot(); spawnClock = interval * (.65 + Math.random() * .6); }
+      function update(dt) {
+        for (const star of stars) { star.y += star.speed * dt; if (star.y > height) { star.y = 0; star.x = Math.random() * width; } }
+        for (const spark of sparks) { spark.x += spark.vx * dt; spark.y += spark.vy * dt; spark.life -= dt; }
+        sparks = sparks.filter(spark => spark.life > 0);
+        if (!playing) return;
 
-      for (const bullet of bullets) bullet.y -= bullet.speed * dt;
-      bullets = bullets.filter(bullet => bullet.y > -12);
-      for (const dot of dots) { dot.y += dot.speed * dt; dot.x += dot.drift * dt; if (dot.x < dot.radius || dot.x > width - dot.radius) dot.drift *= -1; }
-      for (const dot of dots) {
-        const index = bullets.findIndex(bullet => Math.hypot(dot.x - bullet.x, dot.y - bullet.y) < dot.radius + 5);
-        if (index !== -1) { bullets.splice(index, 1); dot.dead = true; score++; burst(dot.x, dot.y, '#ff72b6'); scoreLabel.textContent = String(score).padStart(4, '0'); }
-        else if (dot.y > height + dot.radius) dot.dead = true;
-        else if (player.invulnerable <= 0 && Math.hypot(dot.x - player.x, dot.y - player.y) < dot.radius + player.radius) {
-          dot.dead = true; lives--; player.invulnerable = 1.1; burst(dot.x, dot.y, '#ffb45c');
-          livesLabel.textContent = lives > 0 ? '♥ '.repeat(lives).trim() : '—';
-          if (!lives) { if (score > best) { best = score; localStorage.setItem('dotstorm-best', best); bestLabel.textContent = String(best).padStart(4, '0'); } endGame(); }
+        const dx = Number(keys.has('ArrowRight') || keys.has('d')) - Number(keys.has('ArrowLeft') || keys.has('a'));
+        const dy = Number(keys.has('ArrowDown') || keys.has('s')) - Number(keys.has('ArrowUp') || keys.has('w'));
+        const length = Math.hypot(dx, dy) || 1;
+        player.x = Math.max(28, Math.min(width - 28, player.x + dx / length * player.speed * dt));
+        player.y = Math.max(height - 190, Math.min(height - 34, player.y + dy / length * player.speed * dt));
+        player.invulnerable = Math.max(0, player.invulnerable - dt);
+
+        shotClock -= dt;
+        if (keys.has(' ')) {
+          while (shotClock <= 0) { playerShots.push({ x: player.x - 7, y: player.y - 22, speed: 570 }); playerShots.push({ x: player.x + 7, y: player.y - 22, speed: 570 }); shotClock += .19; }
+        } else shotClock = Math.min(shotClock, .05);
+
+        const living = aliens.filter(alien => alien.alive);
+        if (!living.length) { wave++; newWave(); return; }
+        const formationSpeed = Math.min(28 + wave * 5, 150);
+        if (!aliens.direction) aliens.direction = 1;
+        for (const alien of living) alien.x += aliens.direction * formationSpeed * dt;
+        const minX = Math.min(...living.map(alien => alien.x));
+        const maxX = Math.max(...living.map(alien => alien.x));
+        if ((maxX > width - 38 && aliens.direction > 0) || (minX < 38 && aliens.direction < 0)) {
+          aliens.direction *= -1;
+          for (const alien of living) alien.y += 15;
+        }
+        if (living.some(alien => alien.y > player.y - 45)) { hitPlayer(); if (!playing) return; wave++; newWave(); return; }
+
+        enemyClock -= dt;
+        if (enemyClock <= 0 && living.length) {
+          const shooter = living[Math.floor(Math.random() * living.length)];
+          enemyShots.push({ x: shooter.x, y: shooter.y + 12, speed: 190 + Math.min(wave * 9, 130) });
+          enemyClock = Math.max(.25, 1.15 - wave * .045) * (.65 + Math.random() * .7);
+        }
+
+        for (const shot of playerShots) shot.y -= shot.speed * dt;
+        for (const shot of enemyShots) shot.y += shot.speed * dt;
+        playerShots = playerShots.filter(shot => shot.y > -20);
+        enemyShots = enemyShots.filter(shot => shot.y < height + 20);
+
+        for (const shot of playerShots) {
+          const target = living.find(alien => alien.alive && Math.abs(alien.x - shot.x) < 22 && Math.abs(alien.y - shot.y) < 19);
+          if (target) { target.alive = false; shot.dead = true; score += (6 - target.row) * 10; explode(target.x, target.y, '#ff8bd0', 7); }
+        }
+        playerShots = playerShots.filter(shot => !shot.dead);
+        scoreNode.textContent = String(score).padStart(4, '0');
+
+        for (const shot of enemyShots) {
+          if (player.invulnerable <= 0 && Math.hypot(shot.x - player.x, shot.y - player.y) < 19) { shot.dead = true; hitPlayer(); }
+        }
+        enemyShots = enemyShots.filter(shot => !shot.dead);
+      }
+
+      function drawAlien(alien, time) {
+        const bob = Math.sin(time * 5 + alien.phase) * 2;
+        ctx.save(); ctx.translate(alien.x, alien.y + bob);
+        ctx.fillStyle = alien.row < 2 ? '#94fff2' : alien.row === 2 ? '#b7b9ff' : '#ff9bd2';
+        ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 11;
+        ctx.fillRect(-5, -13, 10, 4); ctx.fillRect(-12, -9, 24, 4); ctx.fillRect(-17, -5, 34, 10);
+        ctx.fillRect(-22, -1, 6, 7); ctx.fillRect(16, -1, 6, 7); ctx.fillRect(-13, 5, 7, 5); ctx.fillRect(6, 5, 7, 5);
+        ctx.shadowBlur = 0; ctx.fillStyle = '#10202c'; ctx.fillRect(-10, -3, 5, 5); ctx.fillRect(5, -3, 5, 5);
+        ctx.fillStyle = '#f5ffff'; ctx.fillRect(-9, -3, 2, 2); ctx.fillRect(6, -3, 2, 2);
+        ctx.restore();
+      }
+
+      function draw(time) {
+        ctx.fillStyle = '#07101b'; ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = '#b8dfff';
+        for (const star of stars) { ctx.globalAlpha = .35 + star.r * .25; ctx.fillRect(star.x, star.y, star.r, star.r); }
+        ctx.globalAlpha = 1;
+        ctx.strokeStyle = '#1d4a5a'; ctx.globalAlpha = .24;
+        for (let x = 20; x < width; x += 80) { ctx.beginPath(); ctx.moveTo(x, 22); ctx.lineTo(x, 43); ctx.stroke(); }
+        ctx.globalAlpha = 1;
+        for (const alien of aliens) if (alien.alive) drawAlien(alien, time);
+        ctx.save(); ctx.shadowBlur = 15; ctx.shadowColor = '#70f2ed'; ctx.fillStyle = '#bffffb';
+        for (const shot of playerShots) { ctx.fillRect(shot.x - 2, shot.y - 9, 4, 16); }
+        ctx.restore();
+        ctx.save(); ctx.shadowBlur = 15; ctx.shadowColor = '#ff684e'; ctx.fillStyle = '#ffb160';
+        for (const shot of enemyShots) { ctx.beginPath(); ctx.arc(shot.x, shot.y, 6, 0, Math.PI * 2); ctx.fill(); }
+        ctx.restore();
+        for (const spark of sparks) { ctx.globalAlpha = Math.max(0, spark.life * 2); ctx.fillStyle = spark.color; ctx.fillRect(spark.x, spark.y, 3, 3); }
+        ctx.globalAlpha = 1;
+        if (player && (player.invulnerable <= 0 || Math.floor(time * 12) % 2 === 0)) {
+          ctx.save(); ctx.translate(player.x, player.y); ctx.shadowBlur = 19; ctx.shadowColor = '#ff8a47';
+          ctx.fillStyle = '#ff9e50'; ctx.beginPath(); ctx.moveTo(-8, 19); ctx.lineTo(-3, 29 + Math.random() * 5); ctx.lineTo(0, 18); ctx.lineTo(4, 29 + Math.random() * 5); ctx.lineTo(9, 19); ctx.fill();
+          ctx.shadowColor = '#70f2ed'; ctx.fillStyle = '#70f2ed'; ctx.beginPath(); ctx.moveTo(0, -22); ctx.lineTo(20, 18); ctx.lineTo(7, 13); ctx.lineTo(0, 19); ctx.lineTo(-7, 13); ctx.lineTo(-20, 18); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = '#f2ffff'; ctx.beginPath(); ctx.moveTo(0, -12); ctx.lineTo(5, 8); ctx.lineTo(-5, 8); ctx.closePath(); ctx.fill(); ctx.restore();
         }
       }
-      dots = dots.filter(dot => !dot.dead);
-      for (const particle of particles) { particle.x += particle.vx * dt; particle.y += particle.vy * dt; particle.life -= dt; }
-      particles = particles.filter(particle => particle.life > 0);
-    }
 
-    function draw() {
-      ctx.fillStyle = '#080d20'; ctx.fillRect(0, 0, width, height);
-      for (const star of stars) { ctx.globalAlpha = .35 + star.size * .25; ctx.fillStyle = '#b7d6ff'; ctx.fillRect(star.x, star.y, star.size, star.size); }
-      ctx.globalAlpha = 1;
-      for (const bullet of bullets) { ctx.shadowBlur = 14; ctx.shadowColor = '#70f2ed'; ctx.fillStyle = '#bdfffb'; ctx.fillRect(bullet.x - 2, bullet.y - 10, 4, 14); }
-      ctx.shadowBlur = 0;
-      for (const dot of dots) { ctx.shadowBlur = 17; ctx.shadowColor = '#ff62b4'; ctx.fillStyle = '#ff83c4'; ctx.beginPath(); ctx.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#ffe0f1'; ctx.beginPath(); ctx.arc(dot.x - dot.radius * .3, dot.y - dot.radius * .3, dot.radius * .23, 0, Math.PI * 2); ctx.fill(); }
-      ctx.shadowBlur = 0;
-      for (const particle of particles) { ctx.globalAlpha = Math.max(0, particle.life * 2); ctx.fillStyle = particle.color; ctx.fillRect(particle.x, particle.y, 3, 3); }
-      ctx.globalAlpha = 1;
-      if (player && playing && (player.invulnerable <= 0 || Math.floor(performance.now() / 90) % 2 === 0)) {
-        ctx.save(); ctx.translate(player.x, player.y); ctx.shadowBlur = 24; ctx.shadowColor = '#70f2ed';
-        ctx.fillStyle = '#70f2ed'; ctx.beginPath(); ctx.moveTo(0, -24); ctx.lineTo(17, 17); ctx.lineTo(0, 10); ctx.lineTo(-17, 17); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#f2ffff'; ctx.beginPath(); ctx.moveTo(0, -13); ctx.lineTo(5, 5); ctx.lineTo(-5, 5); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = '#ffb45c'; ctx.beginPath(); ctx.moveTo(-5, 16); ctx.lineTo(0, 26 + Math.random() * 6); ctx.lineTo(5, 16); ctx.fill(); ctx.restore();
-      }
-    }
-
-    function loop(now) { if (!playing) return; const dt = Math.min((now - lastTime) / 1000, .04); lastTime = now; update(dt); draw(); if (playing) requestAnimationFrame(loop); }
-    startButton.addEventListener('click', reset);
-    addEventListener('keydown', event => { const key = event.key.length === 1 ? event.key.toLowerCase() : event.key; if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(key)) event.preventDefault(); keys.add(key); if (key === ' ' && !playing && overlay.hidden) reset(); });
-    addEventListener('keyup', event => { const key = event.key.length === 1 ? event.key.toLowerCase() : event.key; keys.delete(key); });
-    addEventListener('blur', () => keys.clear());
-    canvas.addEventListener('pointermove', event => { if (!playing || event.pointerType === 'mouse' && event.buttons === 0) return; const rect = canvas.getBoundingClientRect(); player.x = Math.max(24, Math.min(width - 24, (event.clientX - rect.left) / rect.width * width)); player.y = Math.max(height * .48, Math.min(height - 30, (event.clientY - rect.top) / rect.height * height)); });
-    canvas.addEventListener('pointerdown', event => { canvas.setPointerCapture(event.pointerId); if (!playing) return; keys.add(' '); });
-    canvas.addEventListener('pointerup', () => keys.delete(' '));
-    draw();
+      function frame(now) { const dt = Math.min((now - lastTime) / 1000, .04); lastTime = now; update(dt); draw(now / 1000); requestAnimationFrame(frame); }
+      addEventListener('keydown', event => {
+        const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', ' '].includes(key)) event.preventDefault();
+        keys.add(key);
+      });
+      addEventListener('keyup', event => keys.delete(event.key.length === 1 ? event.key.toLowerCase() : event.key));
+      addEventListener('blur', () => keys.clear());
+      document.querySelector('#restart').addEventListener('click', reset);
+      canvas.addEventListener('pointerdown', event => { canvas.setPointerCapture(event.pointerId); if (playing) keys.add(' '); });
+      canvas.addEventListener('pointerup', () => keys.delete(' '));
+      canvas.addEventListener('pointercancel', () => keys.delete(' '));
+      canvas.addEventListener('pointermove', event => {
+        if (!playing || (event.pointerType === 'mouse' && event.buttons === 0)) return;
+        const bounds = canvas.getBoundingClientRect();
+        player.x = Math.max(28, Math.min(width - 28, (event.clientX - bounds.left) / bounds.width * width));
+        player.y = Math.max(height - 190, Math.min(height - 34, (event.clientY - bounds.top) / bounds.height * height));
+      });
+      reset();
+      requestAnimationFrame(frame);
+    })();
   </script>
 </body>
 </html>

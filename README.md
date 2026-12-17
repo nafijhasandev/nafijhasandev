@@ -6,11 +6,11 @@ Welcome to my GitHub profile. I use this space to build projects, explore ideas,
 
 ![A fighter jet shoots glowing dots in space](assets/dotstorm.svg)
 
-**An endless space shooter.** Fly the fighter jet, blast the incoming dots, and survive as the storm gets faster.
+**An endless alien-wave shooter.** Pilot the fighter jet, blast the marching enemy formations, dodge their fire, and survive wave after wave.
 
 [▶ Play Dotstorm](https://nafijhasandev.github.io/nafijhasandev/)
 
-Move with the arrow keys or `W`, `A`, `S`, `D`; hold `Space` to shoot. The game ends when you lose all three lives.
+Move with the arrow keys or `W`, `A`, `S`, `D`; hold `Space` to shoot. On touch screens, drag your ship and hold to fire. New waves keep coming; the run ends when you lose all three lives.
 
 ## Explore my work
 
