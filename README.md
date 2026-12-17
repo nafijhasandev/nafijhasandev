@@ -4,9 +4,9 @@ Welcome to my GitHub profile. I use this space to build projects, explore ideas,
 
 ## Dotstorm: Space Defender
 
-![A fighter jet shoots glowing dots in space](assets/dotstorm.svg)
+![A fighter jet fires at an upper formation of glowing alien ships](assets/dotstorm.svg)
 
-**An endless alien-wave shooter.** Pilot the fighter jet, blast the marching enemy formations, dodge their fire, and survive wave after wave.
+**An endless alien-wave shooter.** Pilot the fighter jet, blast the upper-screen formations, dodge their fire, and survive wave after wave.
 
 [▶ Play Dotstorm](https://nafijhasandev.github.io/nafijhasandev/)
 

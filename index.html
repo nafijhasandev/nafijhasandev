@@ -63,7 +63,7 @@
         const gap = Math.min(83, 680 / Math.max(1, columns - 1));
         const startX = width / 2 - gap * (columns - 1) / 2;
         for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
-          aliens.push({ x: startX + column * gap, y: 95 + row * 54, row, column, phase: Math.random() * Math.PI * 2, alive: true });
+          aliens.push({ x: startX + column * gap, y: 68 + row * 42, row, column, phase: Math.random() * Math.PI * 2, alive: true });
         }
         enemyClock = Math.max(.28, 1.35 - wave * .055);
         waveNode.textContent = String(wave).padStart(2, '0');
@@ -110,7 +110,7 @@
 
         shotClock -= dt;
         if (keys.has(' ')) {
-          while (shotClock <= 0) { playerShots.push({ x: player.x - 7, y: player.y - 22, speed: 570 }); playerShots.push({ x: player.x + 7, y: player.y - 22, speed: 570 }); shotClock += .19; }
+          while (shotClock <= 0) { playerShots.push({ x: player.x - 7, y: player.y - 22, previousY: player.y - 22, speed: 570 }); playerShots.push({ x: player.x + 7, y: player.y - 22, previousY: player.y - 22, speed: 570 }); shotClock += .19; }
         } else shotClock = Math.min(shotClock, .05);
 
         const living = aliens.filter(alien => alien.alive);
@@ -120,9 +120,12 @@
         for (const alien of living) alien.x += aliens.direction * formationSpeed * dt;
         const minX = Math.min(...living.map(alien => alien.x));
         const maxX = Math.max(...living.map(alien => alien.x));
-        if ((maxX > width - 38 && aliens.direction > 0) || (minX < 38 && aliens.direction < 0)) {
-          aliens.direction *= -1;
-          for (const alien of living) alien.y += 15;
+        if (maxX > width - 38 && aliens.direction > 0) {
+          aliens.direction = -1;
+          for (const alien of living) alien.x += width - 38 - maxX;
+        } else if (minX < 38 && aliens.direction < 0) {
+          aliens.direction = 1;
+          for (const alien of living) alien.x += 38 - minX;
         }
         if (living.some(alien => alien.y > player.y - 45)) { hitPlayer(); if (!playing) return; wave++; newWave(); return; }
 
@@ -133,13 +136,13 @@
           enemyClock = Math.max(.25, 1.15 - wave * .045) * (.65 + Math.random() * .7);
         }
 
-        for (const shot of playerShots) shot.y -= shot.speed * dt;
+        for (const shot of playerShots) { shot.previousY = shot.y; shot.y -= shot.speed * dt; }
         for (const shot of enemyShots) shot.y += shot.speed * dt;
         playerShots = playerShots.filter(shot => shot.y > -20);
         enemyShots = enemyShots.filter(shot => shot.y < height + 20);
 
         for (const shot of playerShots) {
-          const target = living.find(alien => alien.alive && Math.abs(alien.x - shot.x) < 22 && Math.abs(alien.y - shot.y) < 19);
+          const target = living.find(alien => alien.alive && Math.abs(alien.x - shot.x) < 25 && Math.max(shot.y, shot.previousY) >= alien.y - 18 && Math.min(shot.y, shot.previousY) <= alien.y + 18);
           if (target) { target.alive = false; shot.dead = true; score += (6 - target.row) * 10; explode(target.x, target.y, '#ff8bd0', 7); }
         }
         playerShots = playerShots.filter(shot => !shot.dead);
