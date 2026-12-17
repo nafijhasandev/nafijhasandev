@@ -2,15 +2,11 @@
 
 Welcome to my GitHub profile. I use this space to build projects, explore ideas, and share what I learn along the way.
 
-## Dotstorm: Space Defender
+## Dotstorm: Auto-Playing Space Shooter
 
 ![A fighter jet fires at an upper formation of glowing alien ships](assets/dotstorm.svg)
 
-**An endless alien-wave shooter.** Pilot the fighter jet, blast the upper-screen formations, dodge their fire, and survive wave after wave.
-
-[▶ Play Dotstorm](https://nafijhasandev.github.io/nafijhasandev/)
-
-Move with the arrow keys or `W`, `A`, `S`, `D`; hold `Space` to shoot. Enemies aim at your fighter when they fire, so keep moving to dodge. Clear a full enemy line and the ranks behind move down as a fresh line appears above. On touch screens, drag your ship and hold to fire. New waves keep coming; the run ends when you lose all three lives.
+The space battle above plays automatically in this profile Overview: the fighter moves and fires while alien ranks advance from the top.
 
 ## Explore my work
 
