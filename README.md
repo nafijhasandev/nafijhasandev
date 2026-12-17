@@ -10,7 +10,7 @@ Welcome to my GitHub profile. I use this space to build projects, explore ideas,
 
 [▶ Play Dotstorm](https://nafijhasandev.github.io/nafijhasandev/)
 
-Move with the arrow keys or `W`, `A`, `S`, `D`; hold `Space` to shoot. On touch screens, drag your ship and hold to fire. New waves keep coming; the run ends when you lose all three lives.
+Move with the arrow keys or `W`, `A`, `S`, `D`; hold `Space` to shoot. Clear a full enemy line and the ranks behind move down as a fresh line appears above. On touch screens, drag your ship and hold to fire. New waves keep coming; the run ends when you lose all three lives.
 
 ## Explore my work
 

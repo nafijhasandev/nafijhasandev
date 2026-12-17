@@ -53,24 +53,29 @@
       const height = canvas.height;
       const keys = new Set();
       const stars = Array.from({ length: 130 }, () => ({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 1.6 + .3, speed: Math.random() * 22 + 9 }));
-      let player, aliens, playerShots, enemyShots, sparks, score = 0, wave = 1, lives = 3, best = Number(localStorage.getItem('dotstorm-best') || 0), playing = true, lastTime = performance.now(), shotClock = 0, enemyClock = 1;
+      let player, aliens, playerShots, enemyShots, sparks, score = 0, wave = 1, lives = 3, rowCount = 4, columnCount = 7, columnGap = 83, clearedLines = 0, notice = '', noticeTime = 0, best = Number(localStorage.getItem('dotstorm-best') || 0), playing = true, lastTime = performance.now(), shotClock = 0, enemyClock = 1;
       bestNode.textContent = String(best).padStart(4, '0');
+
+      function spawnEnemyRow(row) {
+        const startX = width / 2 - columnGap * (columnCount - 1) / 2;
+        for (let column = 0; column < columnCount; column++) {
+          aliens.push({ x: startX + column * columnGap, y: 68 + row * 42, row, column, phase: Math.random() * Math.PI * 2, alive: true });
+        }
+      }
 
       function newWave() {
         aliens = [];
-        const rows = Math.min(4 + Math.floor((wave - 1) / 3), 6);
-        const columns = Math.min(7 + Math.floor((wave - 1) / 2), 10);
-        const gap = Math.min(83, 680 / Math.max(1, columns - 1));
-        const startX = width / 2 - gap * (columns - 1) / 2;
-        for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
-          aliens.push({ x: startX + column * gap, y: 68 + row * 42, row, column, phase: Math.random() * Math.PI * 2, alive: true });
-        }
+        rowCount = Math.min(4 + Math.floor((wave - 1) / 3), 6);
+        columnCount = Math.min(7 + Math.floor((wave - 1) / 2), 10);
+        columnGap = Math.min(83, 680 / Math.max(1, columnCount - 1));
+        for (let row = 0; row < rowCount; row++) spawnEnemyRow(row);
+        aliens.direction = 1;
         enemyClock = Math.max(.28, 1.35 - wave * .055);
         waveNode.textContent = String(wave).padStart(2, '0');
       }
 
       function reset() {
-        score = 0; wave = 1; lives = 3; playing = true;
+        score = 0; wave = 1; lives = 3; clearedLines = 0; notice = ''; noticeTime = 0; playing = true;
         player = { x: width / 2, y: height - 58, speed: 360, invulnerable: 0 };
         playerShots = []; enemyShots = []; sparks = []; shotClock = 0;
         scoreNode.textContent = '0000'; livesNode.textContent = '♥ ♥ ♥'; overlay.hidden = true;
@@ -99,6 +104,7 @@
         for (const star of stars) { star.y += star.speed * dt; if (star.y > height) { star.y = 0; star.x = Math.random() * width; } }
         for (const spark of sparks) { spark.x += spark.vx * dt; spark.y += spark.vy * dt; spark.life -= dt; }
         sparks = sparks.filter(spark => spark.life > 0);
+        noticeTime = Math.max(0, noticeTime - dt);
         if (!playing) return;
 
         const dx = Number(keys.has('ArrowRight') || keys.has('d')) - Number(keys.has('ArrowLeft') || keys.has('a'));
@@ -141,12 +147,26 @@
         playerShots = playerShots.filter(shot => shot.y > -20);
         enemyShots = enemyShots.filter(shot => shot.y < height + 20);
 
+        const hitRows = new Set();
         for (const shot of playerShots) {
           const target = living.find(alien => alien.alive && Math.abs(alien.x - shot.x) < 25 && Math.max(shot.y, shot.previousY) >= alien.y - 18 && Math.min(shot.y, shot.previousY) <= alien.y + 18);
-          if (target) { target.alive = false; shot.dead = true; score += (6 - target.row) * 10; explode(target.x, target.y, '#ff8bd0', 7); }
+          if (target) { target.alive = false; shot.dead = true; hitRows.add(target.row); score += (6 - target.row) * 10; explode(target.x, target.y, '#ff8bd0', 12); }
         }
         playerShots = playerShots.filter(shot => !shot.dead);
         scoreNode.textContent = String(score).padStart(4, '0');
+
+        for (const row of hitRows) {
+          if (aliens.some(alien => alien.row === row && alien.alive)) continue;
+          aliens = aliens.filter(alien => alien.alive);
+          for (const alien of aliens) {
+            if (alien.row < row) { alien.row++; alien.y += 42; }
+          }
+          spawnEnemyRow(0);
+          clearedLines++;
+          notice = 'LINE CLEARED!'; noticeTime = 1.1;
+          if (clearedLines >= rowCount) { wave++; clearedLines = 0; newWave(); notice = `WAVE ${String(wave).padStart(2, '0')}`; noticeTime = 1.4; }
+          break;
+        }
 
         for (const shot of enemyShots) {
           if (player.invulnerable <= 0 && Math.hypot(shot.x - player.x, shot.y - player.y) < 19) { shot.dead = true; hitPlayer(); }
@@ -171,6 +191,9 @@
         ctx.fillStyle = '#b8dfff';
         for (const star of stars) { ctx.globalAlpha = .35 + star.r * .25; ctx.fillRect(star.x, star.y, star.r, star.r); }
         ctx.globalAlpha = 1;
+        if (noticeTime > 0) {
+          ctx.save(); ctx.globalAlpha = Math.min(1, noticeTime * 2); ctx.fillStyle = '#a6fff8'; ctx.font = 'bold 20px ui-sans-serif, system-ui'; ctx.textAlign = 'center'; ctx.shadowBlur = 14; ctx.shadowColor = '#70f2ed'; ctx.fillText(notice, width / 2, 42); ctx.restore();
+        }
         ctx.strokeStyle = '#1d4a5a'; ctx.globalAlpha = .24;
         for (let x = 20; x < width; x += 80) { ctx.beginPath(); ctx.moveTo(x, 22); ctx.lineTo(x, 43); ctx.stroke(); }
         ctx.globalAlpha = 1;
