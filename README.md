@@ -6,7 +6,7 @@ Welcome to my GitHub profile. I use this space to build projects, explore ideas,
 
 ![A fighter jet fires at an upper formation of glowing alien ships](assets/dotstorm.svg)
 
-The space battle above plays automatically in this profile Overview: the fighter moves and fires while alien ranks advance from the top.
+The space battle above loops automatically in this profile Overview: the fighter strafes and fires, alien ranks advance, and enemy shots streak toward the ship.
 
 ## Explore my work
 
