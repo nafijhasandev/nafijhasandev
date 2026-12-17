@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img" aria-labelledby="title desc">
   <title id="title">Dotstorm: Space Defender</title>
-  <desc id="desc">A glowing teal fighter jet fires laser shots at pink dots in a starry space arena.</desc>
+  <desc id="desc">An animated teal fighter dodges enemy fire and shoots at moving alien formations high in a starry space arena.</desc>
   <defs>
     <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#090d23"/><stop offset="1" stop-color="#171c44"/></linearGradient>
     <radialGradient id="glow"><stop stop-color="#7047d9" stop-opacity=".4"/><stop offset="1" stop-color="#7047d9" stop-opacity="0"/></radialGradient>
@@ -22,17 +22,23 @@
     <text x="918" y="52" font-size="14" letter-spacing="2" text-anchor="end" fill="#a9baf0">AIM · FIRE · SURVIVE</text>
     <text x="918" y="92" font-size="13" letter-spacing="2" text-anchor="end" fill="#a9baf0">SCORE  <tspan fill="#ffffff">0024</tspan>　♥ ♥ ♥</text>
   </g>
+  <g>
   <g filter="url(#soft)" opacity=".48" fill="#64f6ee"><use href="#alien" transform="translate(247 135) scale(1.3)"/><use href="#alien" transform="translate(313 135) scale(1.3)"/><use href="#alien" transform="translate(379 135) scale(1.3)"/><use href="#alien" transform="translate(445 135) scale(1.3)"/><use href="#alien" transform="translate(511 135) scale(1.3)"/><use href="#alien" transform="translate(577 135) scale(1.3)"/><use href="#alien" transform="translate(643 135) scale(1.3)"/></g>
   <g fill="#77fff1"><use href="#alien" transform="translate(247 135)"/><use href="#alien" transform="translate(313 135)"/><use href="#alien" transform="translate(379 135)"/><use href="#alien" transform="translate(445 135)"/><use href="#alien" transform="translate(511 135)"/><use href="#alien" transform="translate(577 135)"/><use href="#alien" transform="translate(643 135)"/></g>
   <g fill="#a7bdff"><use href="#alien" transform="translate(247 178)"/><use href="#alien" transform="translate(313 178)"/><use href="#alien" transform="translate(379 178)"/><use href="#alien" transform="translate(445 178)"/><use href="#alien" transform="translate(511 178)"/><use href="#alien" transform="translate(577 178)"/><use href="#alien" transform="translate(643 178)"/></g>
   <g fill="#ff9bd2"><use href="#alien" transform="translate(247 221)"/><use href="#alien" transform="translate(313 221)"/><use href="#alien" transform="translate(379 221)"/><use href="#alien" transform="translate(445 221)"/><use href="#alien" transform="translate(511 221)"/><use href="#alien" transform="translate(577 221)"/><use href="#alien" transform="translate(643 221)"/></g>
-  <g fill="#d5fffc" filter="url(#soft)" opacity=".9"><rect x="383" y="152" width="8" height="62" rx="4"/><rect x="383" y="233" width="8" height="68" rx="4"/></g>
-  <g fill="#bdfffb"><rect x="385" y="154" width="4" height="58" rx="2"/><rect x="385" y="235" width="4" height="64" rx="2"/></g>
-  <g transform="translate(390 326)" filter="url(#soft)" opacity=".7" fill="#70f2ed"><path d="M0 26-17-16 0-8 17-16Z"/></g>
+  <animateTransform attributeName="transform" type="translate" values="0 0;24 4;0 0;-24 4;0 0" keyTimes="0;.25;.5;.75;1" dur="3.8s" repeatCount="indefinite"/>
+  </g>
+  <g transform="translate(0 0)" filter="url(#soft)" opacity=".9" fill="#d5fffc"><rect x="383" y="205" width="8" height="80" rx="4"><animateTransform attributeName="transform" type="translate" values="0 0;0 -118;0 0" dur="1.25s" repeatCount="indefinite"/></rect><rect x="383" y="205" width="8" height="80" rx="4"><animateTransform attributeName="transform" type="translate" values="0 0;0 -118;0 0" dur="1.25s" begin=".62s" repeatCount="indefinite"/></rect></g>
+  <g fill="#bdfffb"><rect x="385" y="208" width="4" height="74" rx="2"><animateTransform attributeName="transform" type="translate" values="0 0;0 -118;0 0" dur="1.25s" repeatCount="indefinite"/></rect><rect x="385" y="208" width="4" height="74" rx="2"><animateTransform attributeName="transform" type="translate" values="0 0;0 -118;0 0" dur="1.25s" begin=".62s" repeatCount="indefinite"/></rect></g>
+  <circle cx="511" cy="238" r="6" fill="#ffb45c"><animate attributeName="cy" values="238;333;238" dur="1.8s" repeatCount="indefinite"/></circle>
+  <circle cx="511" cy="238" r="13" fill="#ff6b4a" opacity=".55" filter="url(#soft)"><animate attributeName="cy" values="238;333;238" dur="1.8s" repeatCount="indefinite"/></circle>
+  <g transform="translate(390 326)" filter="url(#soft)" opacity=".7" fill="#70f2ed"><path d="M0 26-17-16 0-8 17-16Z"/><animateTransform attributeName="transform" type="translate" values="390 326;420 326;390 326;360 326;390 326" keyTimes="0;.25;.5;.75;1" dur="4s" repeatCount="indefinite"/></g>
   <g transform="translate(390 326)">
+    <animateTransform attributeName="transform" type="translate" values="390 326;420 326;390 326;360 326;390 326" keyTimes="0;.25;.5;.75;1" dur="4s" repeatCount="indefinite"/>
     <path d="M0-28 20 20 0 12-20 20Z" fill="url(#ship)" stroke="#eaffff" stroke-width="2"/>
     <path d="M0-16 6 7-6 7Z" fill="#f2ffff"/>
     <path d="M-6 20 0 34 6 20Z" fill="#ffb45c"/>
   </g>
-  <text x="480" y="386" fill="#b4c5f2" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" letter-spacing="4" text-anchor="middle">ENDLESS DOTS · FIGHTER JET · LASER FIRE</text>
+  <text x="480" y="386" fill="#b4c5f2" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="14" letter-spacing="4" text-anchor="middle">ALIEN WAVES · FIGHTER JET · LASER FIRE</text>
 </svg>
