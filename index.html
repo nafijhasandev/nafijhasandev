@@ -138,14 +138,20 @@
         enemyClock -= dt;
         if (enemyClock <= 0 && living.length) {
           const shooter = living[Math.floor(Math.random() * living.length)];
-          enemyShots.push({ x: shooter.x, y: shooter.y + 12, speed: 190 + Math.min(wave * 9, 130) });
+          const shotX = shooter.x;
+          const shotY = shooter.y + 12;
+          const aimX = player.x - shotX;
+          const aimY = player.y - shotY;
+          const distance = Math.hypot(aimX, aimY) || 1;
+          const speed = 185 + Math.min(wave * 8, 115);
+          enemyShots.push({ x: shotX, y: shotY, vx: aimX / distance * speed, vy: aimY / distance * speed });
           enemyClock = Math.max(.25, 1.15 - wave * .045) * (.65 + Math.random() * .7);
         }
 
         for (const shot of playerShots) { shot.previousY = shot.y; shot.y -= shot.speed * dt; }
-        for (const shot of enemyShots) shot.y += shot.speed * dt;
+        for (const shot of enemyShots) { shot.x += shot.vx * dt; shot.y += shot.vy * dt; }
         playerShots = playerShots.filter(shot => shot.y > -20);
-        enemyShots = enemyShots.filter(shot => shot.y < height + 20);
+        enemyShots = enemyShots.filter(shot => shot.y > -20 && shot.y < height + 20 && shot.x > -20 && shot.x < width + 20);
 
         const hitRows = new Set();
         for (const shot of playerShots) {
@@ -202,7 +208,7 @@
         for (const shot of playerShots) { ctx.fillRect(shot.x - 2, shot.y - 9, 4, 16); }
         ctx.restore();
         ctx.save(); ctx.shadowBlur = 15; ctx.shadowColor = '#ff684e'; ctx.fillStyle = '#ffb160';
-        for (const shot of enemyShots) { ctx.beginPath(); ctx.arc(shot.x, shot.y, 6, 0, Math.PI * 2); ctx.fill(); }
+        for (const shot of enemyShots) { ctx.beginPath(); ctx.moveTo(shot.x - shot.vx * .055, shot.y - shot.vy * .055); ctx.lineTo(shot.x, shot.y); ctx.stroke(); ctx.beginPath(); ctx.arc(shot.x, shot.y, 6, 0, Math.PI * 2); ctx.fill(); }
         ctx.restore();
         for (const spark of sparks) { ctx.globalAlpha = Math.max(0, spark.life * 2); ctx.fillStyle = spark.color; ctx.fillRect(spark.x, spark.y, 3, 3); }
         ctx.globalAlpha = 1;
