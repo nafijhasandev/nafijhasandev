@@ -58,7 +58,7 @@ class NeonRenderer(Renderer):
         for explosion in state.explosions:
             explosion.draw(draw, self.context)
         for bullet in state.bullets:
-            bullet.draw(draw, self.context)
+            sprites.bullet(draw, bullet, self.context)
         sprites.ship(draw, state.ship, self.context)
         stage = Image.alpha_composite(self.stage.convert("RGBA"), overlay).convert("RGB")
         result = self.shell.copy()

@@ -26,3 +26,13 @@ def ship(draw, player, context):
     draw.polygon(((x+12, y+10), (x+17, y+13), (x+5, y+10)), fill=PINK)
     draw.polygon(((x, y-2), (x-3, y+7), (x+3, y+7)), fill=TEXT)
     draw.polygon(((x-3, y+14), (x, y+23), (x+3, y+14)), fill=GOLD)
+
+
+def bullet(draw, shot, context):
+    x, y = context.get_cell_position(shot.x, shot.y)
+    x += context.cell_size // 2
+    y += context.cell_size // 2
+    draw.rounded_rectangle((x-4, y-7, x+4, y+14), radius=3, fill=(*CYAN, 30))
+    draw.rectangle((x-1, y+5, x+1, y+12), fill=(*PINK, 100))
+    draw.rectangle((x-1, y-4, x+1, y+5), fill=GOLD)
+    draw.line((x, y-5, x, y+2), fill=TEXT, width=1)
