@@ -77,4 +77,14 @@ class NeonRenderer(Renderer):
         if progress:
             draw.rounded_rectangle((32, footer_y+22, 32+bar_width*progress, footer_y+26),
                                    radius=2, fill=theme.CYAN)
+        draw.text((32, footer_y+38), "CONTRIBUTION STRENGTH", font=self.small_font,
+                  fill=theme.MUTED)
+        for index, color in enumerate(theme.COLORS):
+            left = 200 + index * 70
+            draw.rounded_rectangle((left, footer_y+38, left+8, footer_y+46),
+                                   radius=2, fill=color)
+            draw.text((left+14, footer_y+36), str(index+1), font=self.small_font,
+                      fill=theme.MUTED)
+        draw.text((result.width-32, footer_y+38), "DAILY REFRESH / GITHUB ACTIONS",
+                  anchor="ra", font=self.small_font, fill=theme.MUTED)
         return result
