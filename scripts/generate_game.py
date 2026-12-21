@@ -12,6 +12,7 @@ from gh_space_shooter.game import animator as engine
 from gh_space_shooter.game.strategies.random_strategy import RandomStrategy
 from neon.renderer import NeonRenderer
 from neon.export import save_gif
+from neon.calendar import month_labels
 
 
 def main():
@@ -32,6 +33,7 @@ def main():
     random.seed(json.dumps(data, sort_keys=True))
     NeonRenderer.username = data["username"]
     NeonRenderer.total_contributions = data["total_contributions"]
+    NeonRenderer.calendar_months = month_labels(data)
     engine.Renderer = NeonRenderer
     animation = engine.Animator(data, RandomStrategy(), fps=25)
     count = save_gif(animation.generate_frames(), args.output,

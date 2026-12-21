@@ -8,6 +8,7 @@ from . import sprites, theme
 class NeonRenderer(Renderer):
     username = "nafijhasandev"
     total_contributions = 0
+    calendar_months = ()
 
     def __init__(self, game_state, render_context, watermark=False):
         super().__init__(game_state, theme.context(), watermark)
@@ -24,7 +25,12 @@ class NeonRenderer(Renderer):
         draw = ImageDraw.Draw(glow)
         draw.ellipse((-180, -140, 380, 220), fill=(12, 41, 56))
         draw.ellipse((540, -150, 1060, 260), fill=(39, 15, 59))
-        return Image.blend(stage, glow.filter(ImageFilter.GaussianBlur(65)), .65)
+        background = Image.blend(stage, glow.filter(ImageFilter.GaussianBlur(65)), .65)
+        draw = ImageDraw.Draw(background)
+        for column, month in self.calendar_months:
+            x, _ = self.context.get_cell_position(column, 0)
+            draw.text((x, 10), month, font=self.small_font, fill=theme.MUTED)
+        return background
 
     def _shell(self):
         shell = Image.new("RGB", (self.width+64, self.height+172), theme.INK)
