@@ -54,3 +54,12 @@ def explosion(draw, effect, context):
         size = max(1, int(3 * (1-progress)))
         color = COLORS[index % len(COLORS)]
         draw.rectangle((px-size, py-size, px+size, py+size), fill=(*color, alpha))
+
+
+def starfield(draw, field, context):
+    for index, star in enumerate(field.stars):
+        x, y = context.get_cell_position(star["x"], star["y"])
+        color = COLORS[index % len(COLORS)]
+        alpha = int(180 * star["brightness"])
+        size = star["size"]
+        draw.rectangle((x, y, x+size-1, y+size-1), fill=(*color, alpha))

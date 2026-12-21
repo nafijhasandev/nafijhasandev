@@ -52,7 +52,7 @@ class NeonRenderer(Renderer):
                 x, y = self.context.get_cell_position(week, day)
                 draw.rounded_rectangle((x, y, x+12, y+12), radius=3,
                                        fill=(36, 43, 75, 95))
-        state.starfield.draw(draw, self.context)
+        sprites.starfield(draw, state.starfield, self.context)
         for target in state.enemies:
             sprites.enemy(draw, target, self.context)
         for explosion in state.explosions:
