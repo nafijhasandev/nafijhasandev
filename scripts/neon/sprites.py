@@ -1,0 +1,28 @@
+"""Cosmetic sprite drawing. Never mutate game objects or consume randomness."""
+
+from gh_space_shooter.constants import SHIP_POSITION_Y
+from .theme import CYAN, PINK, GOLD, TEXT
+
+
+def enemy(draw, target, context):
+    x, y = context.get_cell_position(target.x, target.y)
+    color = context.enemy_colors[target.health]
+    size = context.cell_size
+    draw.rounded_rectangle((x-2, y-2, x+size+2, y+size+2), radius=4,
+                           fill=(*color, 30))
+    draw.rounded_rectangle((x, y, x+size, y+size), radius=3, fill=color)
+    draw.line((x+3, y+2, x+size-3, y+2), fill=(*TEXT, 180))
+    draw.rectangle((x+3, y+5, x+4, y+7), fill=(15, 20, 43))
+    draw.rectangle((x+8, y+5, x+9, y+7), fill=(15, 20, 43))
+
+
+def ship(draw, player, context):
+    x, y = context.get_cell_position(player.x, SHIP_POSITION_Y)
+    x += context.cell_size // 2
+    draw.ellipse((x-20, y-8, x+20, y+25), fill=(*CYAN, 22))
+    draw.polygon(((x, y-5), (x-17, y+13), (x-5, y+10),
+                  (x, y+15), (x+5, y+10), (x+17, y+13)), fill=CYAN)
+    draw.polygon(((x-12, y+10), (x-17, y+13), (x-5, y+10)), fill=PINK)
+    draw.polygon(((x+12, y+10), (x+17, y+13), (x+5, y+10)), fill=PINK)
+    draw.polygon(((x, y-2), (x-3, y+7), (x+3, y+7)), fill=TEXT)
+    draw.polygon(((x-3, y+14), (x, y+23), (x+3, y+14)), fill=GOLD)
