@@ -1,11 +1,15 @@
 # Neon contribution shooter
 
-This profile displays a looping GIF of **nafijhasandev**'s real GitHub contributions.
+This profile displays a looping GIF based on **nafijhasandev**'s real GitHub contributions,
+with arcade reinforcements filling at least **50% of the arena** (182 of 364 cells).
+Real contribution counts and existing enemy strengths are preserved. Extra arcade
+enemies occupy empty cells and are not counted as GitHub contributions.
 GitHub READMEs display the animation automatically; it does not require clicking or JavaScript.
 
 The simulation is `czl9707/gh-space-shooter` **2.0.5**. The weighted random targeting,
 movement, cooldowns, contribution strength, collisions, and victory behavior stay in
-the original engine. Only the renderer is replaced.
+the original engine. The visual layer adds a denser initial formation and plays
+moving frames 25% longer (100 ms each), producing a much longer battle.
 
 ## Generate locally
 

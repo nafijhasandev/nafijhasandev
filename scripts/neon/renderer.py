@@ -72,7 +72,7 @@ class NeonRenderer(Renderer):
         draw = ImageDraw.Draw(result)
         cleared = self.initial_enemies - len(state.enemies)
         footer_y = self.height + 111
-        label = "SECTOR CLEAR" if not state.enemies else "AUTO PILOT / LIVE CONTRIBUTION DATA"
+        label = "SECTOR CLEAR" if not state.enemies else "AUTO PILOT / 50%+ GRID / ARCADE REINFORCEMENTS"
         draw.text((32, footer_y), label, font=self.small_font, fill=theme.CYAN)
         draw.text((result.width-32, footer_y), f"TARGETS CLEARED  {cleared:03}/{self.initial_enemies:03}",
                   anchor="ra", font=self.small_font, fill=theme.TEXT)
@@ -83,7 +83,7 @@ class NeonRenderer(Renderer):
         if progress:
             draw.rounded_rectangle((32, footer_y+22, 32+bar_width*progress, footer_y+26),
                                    radius=2, fill=theme.CYAN)
-        draw.text((32, footer_y+38), "CONTRIBUTION STRENGTH", font=self.small_font,
+        draw.text((32, footer_y+38), "TARGET STRENGTH", font=self.small_font,
                   fill=theme.MUTED)
         for index, color in enumerate(theme.COLORS):
             left = 200 + index * 70

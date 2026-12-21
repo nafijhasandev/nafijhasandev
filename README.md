@@ -6,7 +6,7 @@ Welcome to my GitHub profile. I use this space to build projects, explore ideas,
 <div align="center">
   <img src="https://raw.githubusercontent.com/nafijhasandev/nafijhasandev/game-assets/game.gif" alt="Nafij's colorful space shooter clearing his GitHub contribution graph" width="100%" />
   <br/>
-  <sub>🚀 My contributions. A neon galaxy. An auto-playing space battle.</sub>
+  <sub>🚀 My contributions + arcade reinforcements. A longer neon space battle.</sub>
 </div>
 
 <br/>

@@ -59,6 +59,7 @@ def explosion(draw, effect, context):
 def starfield(draw, field, context):
     for index, star in enumerate(field.stars):
         x, y = context.get_cell_position(star["x"], star["y"])
+        x, y = int(x), int(y)
         color = COLORS[index % len(COLORS)]
         alpha = int(180 * star["brightness"])
         size = star["size"]
