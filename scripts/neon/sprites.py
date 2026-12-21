@@ -1,7 +1,8 @@
 """Cosmetic sprite drawing. Never mutate game objects or consume randomness."""
 
+import math
 from gh_space_shooter.constants import SHIP_POSITION_Y
-from .theme import CYAN, PINK, GOLD, TEXT
+from .theme import CYAN, PINK, GOLD, TEXT, COLORS
 
 
 def enemy(draw, target, context):
@@ -36,3 +37,20 @@ def bullet(draw, shot, context):
     draw.rectangle((x-1, y+5, x+1, y+12), fill=(*PINK, 100))
     draw.rectangle((x-1, y-4, x+1, y+5), fill=GOLD)
     draw.line((x, y-5, x, y+2), fill=TEXT, width=1)
+
+
+def explosion(draw, effect, context):
+    progress = effect.elapsed_time / effect.duration
+    alpha = int(255 * (1-progress))
+    x, y = context.get_cell_position(effect.x, effect.y)
+    x += context.cell_size // 2
+    y += context.cell_size // 2
+    radius = effect.max_radius * progress
+    draw.ellipse((x-radius, y-radius, x+radius, y+radius),
+                 outline=(*GOLD, alpha // 2), width=1)
+    for index, angle in enumerate(effect.particle_angles):
+        px = x + radius * math.cos(angle)
+        py = y + radius * math.sin(angle)
+        size = max(1, int(3 * (1-progress)))
+        color = COLORS[index % len(COLORS)]
+        draw.rectangle((px-size, py-size, px+size, py+size), fill=(*color, alpha))

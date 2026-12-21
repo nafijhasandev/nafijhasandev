@@ -56,7 +56,7 @@ class NeonRenderer(Renderer):
         for target in state.enemies:
             sprites.enemy(draw, target, self.context)
         for explosion in state.explosions:
-            explosion.draw(draw, self.context)
+            sprites.explosion(draw, explosion, self.context)
         for bullet in state.bullets:
             sprites.bullet(draw, bullet, self.context)
         sprites.ship(draw, state.ship, self.context)
