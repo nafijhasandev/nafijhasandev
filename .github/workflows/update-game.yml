@@ -31,5 +31,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/generate_game.py --username nafijhasandev --output build/game.gif
+      - name: Verify the complete animation before publishing
+        run: python scripts/verify_game.py build/game.gif
       - name: Publish to the generated asset branch
         run: bash scripts/publish_game.sh

@@ -14,6 +14,7 @@ Use Python 3.12 or newer and an authenticated GitHub CLI, or set `GH_TOKEN`.
 ```sh
 python -m pip install -r scripts/requirements.txt
 python scripts/generate_game.py --output build/game.gif --preview build/preview.png
+python scripts/verify_game.py build/game.gif
 ```
 
 No personal token is stored in this repository. GitHub Actions uses its built-in token.
